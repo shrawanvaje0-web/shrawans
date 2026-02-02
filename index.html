@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb3c6, #ffd6e0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 360px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        text-align: center;
+        position: relative;
+    }
+
+    h1 {
+        color: #e63946;
+        margin-bottom: 10px;
+    }
+
+    /* 🧸 Teddy emoji animation */
+    .teddy {
+        font-size: 90px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    .buttons {
+        margin-top: 20px;
+        position: relative;
+        height: 120px;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-110%);
+    }
+
+    #noBtn {
+        background: #adb5bd;
+        position: absolute;
+        left: 50%;
+        transform: translateX(10%);
+    }
+
+    #result {
+        display: none;
+    }
+
+    /* Floating emoji animation */
+    .float {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionBox">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="teddy">🧸</div>
+
+    <div class="buttons" id="btnArea">
+        <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+        <button id="noBtn" onmouseover="moveNo()">No 😢</button>
+    </div>
+</div>
+
+<div class="container" id="result">
+    <h1>YAYYY 💘</h1>
+    <div class="teddy">🧸 👩‍❤️‍👨</div>
+
+    <p>You are officially my Valentine ❤️</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const area = document.getElementById("btnArea");
+
+    const texts = [
+        "No 😢",
+        "Are you sure? 🤨",
+        "Think again 😏",
+        "Still no? 🥺",
+        "Last chance 😜"
+    ];
+
+    let index = 0;
+
+    function moveNo() {
+        const areaRect = area.getBoundingClientRect();
+        const noRect = noBtn.getBoundingClientRect();
+        const yesRect = yesBtn.getBoundingClientRect();
+
+        let x, y, overlap;
+
+        do {
+            x = Math.random() * (areaRect.width - noRect.width);
+            y = Math.random() * (areaRect.height - noRect.height);
+
+            overlap =
+                x < yesRect.left - areaRect.left + yesRect.width &&
+                x + noRect.width > yesRect.left - areaRect.left &&
+                y < yesRect.top - areaRect.top + yesRect.height &&
+                y + noRect.height > yesRect.top - areaRect.top;
+
+        } while (overlap);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.innerText = texts[index % texts.length];
+        index++;
+    }
+
+    function sayYes() {
+        document.getElementById("questionBox").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        startFloatingEmojis();
+    }
+
+    function startFloatingEmojis() {
+        setInterval(() => {
+            const emoji = document.createElement("div");
+            emoji.className = "float";
+            const emojis = ["❤️", "🧸", "💖", "👩‍❤️‍👨"];
+emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+            emoji.style.left = Math.random() * 100 + "vw";
+            emoji.style.bottom = "0";
+            document.body.appendChild(emoji);
+
+            setTimeout(() => emoji.remove(), 4000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
